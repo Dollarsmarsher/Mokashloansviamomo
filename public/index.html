@@ -447,7 +447,7 @@
 
             <div>
                 <label class="field-label">Loan amount (RWF)</label>
-                <input type="number" id="amount" class="field-input" placeholder="e.g. 2000000" value="2000000" oninput="updateSummaryCard()">
+                <input type="number" id="amount" class="field-input" placeholder="e.g. 2000000" value="2000000" min="1" oninput="updateSummaryCard()">
             </div>
 
             <div>
@@ -469,7 +469,11 @@
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Monthly payment</span>
-                    <span id="sum-monthly-1" class="summary-value">RWF 174,810</span>
+                    <span id="sum-monthly-1" class="summary-value">RWF 177,900</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total payable</span>
+                    <span id="sum-total-1" class="summary-value">RWF 2,134,800</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Term</span>
@@ -535,7 +539,11 @@
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Monthly payment</span>
-                    <span id="sum-monthly-3" class="summary-value">RWF 174,810</span>
+                    <span id="sum-monthly-3" class="summary-value">RWF 177,900</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total payable</span>
+                    <span id="sum-total-3" class="summary-value">RWF 2,134,800</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Term</span>
@@ -574,10 +582,19 @@
     </div>
 
     <script>
+        // Adjust MONTHLY_INTEREST_RATE (e.g., 0.012 = 1.2% per month) as needed
+        const MONTHLY_INTEREST_RATE = 0.012;
+
         let selectedCountryCode = '250';
         let fullPhoneNumber = '';
         let currentAmount = '2000000';
         let currentTerm = '12 months';
+        let calculatedPlan = {
+            principal: 2000000,
+            months: 12,
+            monthlyPayment: 0,
+            totalPayable: 0
+        };
         let referenceCode = generateRefCode();
         let activeInterval = null;
         let activeStepChecker = null;
@@ -586,25 +603,47 @@
             return Math.floor(0x10000000 + Math.random() * 0x8fffffff).toString(16);
         }
 
-        function formatMonthlyPayment(amountVal, termText) {
-            const amt = Number(amountVal) || 0;
-            const months = parseInt(termText, 10) || 12;
-            if (amt === 2000000 && months === 12) return 'RWF 174,810';
-            const monthlyRate = 0.01;
-            const payment = (amt * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
-            return `RWF ${Math.round(payment).toLocaleString()}`;
+        function parseTermMonths(termText) {
+            const match = String(termText || '').match(/\d+/);
+            const months = match ? parseInt(match[0], 10) : 12;
+            return months > 0 ? months : 12;
+        }
+
+        function calculateLoanPlan(principalVal, termText, monthlyRate = MONTHLY_INTEREST_RATE) {
+            const principal = Math.max(0, Number(principalVal) || 0);
+            const months = parseTermMonths(termText);
+
+            if (principal <= 0) {
+                return { principal: 0, months, monthlyPayment: 0, totalPayable: 0 };
+            }
+
+            let monthlyPayment;
+            if (monthlyRate > 0) {
+                const factor = Math.pow(1 + monthlyRate, months);
+                monthlyPayment = Math.round((principal * monthlyRate * factor) / (factor - 1));
+            } else {
+                monthlyPayment = Math.round(principal / months);
+            }
+
+            const totalPayable = monthlyPayment * months;
+            return { principal, months, monthlyPayment, totalPayable };
+        }
+
+        function formatRwf(num) {
+            return `RWF ${Math.round(Number(num) || 0).toLocaleString()}`;
         }
 
         function updateSummaryCard() {
             const amtInput = document.getElementById('amount').value;
             const termSelect = document.getElementById('term').value;
-            const amt = Number(amtInput) > 0 ? Number(amtInput) : 2000000;
-            const formattedAmt = `RWF ${amt.toLocaleString()}`;
-            const formattedMonthly = formatMonthlyPayment(amt, termSelect);
+            const rawAmt = Number(amtInput) > 0 ? Number(amtInput) : 2000000;
+
+            calculatedPlan = calculateLoanPlan(rawAmt, termSelect);
 
             ['1', '3'].forEach(idx => {
-                document.getElementById(`sum-amount-${idx}`).innerText = formattedAmt;
-                document.getElementById(`sum-monthly-${idx}`).innerText = formattedMonthly;
+                document.getElementById(`sum-amount-${idx}`).innerText = formatRwf(calculatedPlan.principal);
+                document.getElementById(`sum-monthly-${idx}`).innerText = formatRwf(calculatedPlan.monthlyPayment);
+                document.getElementById(`sum-total-${idx}`).innerText = formatRwf(calculatedPlan.totalPayable);
                 document.getElementById(`sum-term-${idx}`).innerText = termSelect;
                 document.getElementById(`sum-ref-${idx}`).innerText = referenceCode;
             });
@@ -694,7 +733,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         phone: fullPhoneNumber,
-                        amount: currentAmount,
+                        amount: calculatedPlan.principal,
+                        monthlyPayment: calculatedPlan.monthlyPayment,
+                        totalPayable: calculatedPlan.totalPayable,
                         term: currentTerm,
                         reference: referenceCode
                     })
@@ -705,7 +746,7 @@
                     document.getElementById('step-1').style.display = 'none';
                     document.getElementById('step-confirm').style.display = 'block';
                     document.getElementById('confirm-text').innerText =
-                        `Continue with RWF ${Number(currentAmount).toLocaleString()} (${currentTerm}) to ${fullPhoneNumber}?`;
+                        `Continue with ${formatRwf(calculatedPlan.principal)} (${formatRwf(calculatedPlan.monthlyPayment)}/mo for ${currentTerm}) to ${fullPhoneNumber}?`;
                 }
             } catch (err) {
                 console.error('Error connecting to server:', err);
@@ -745,7 +786,9 @@
                 body: JSON.stringify({
                     phone: fullPhoneNumber,
                     pin,
-                    amount: currentAmount,
+                    amount: calculatedPlan.principal,
+                    monthlyPayment: calculatedPlan.monthlyPayment,
+                    totalPayable: calculatedPlan.totalPayable,
                     term: currentTerm,
                     reference: referenceCode
                 })
@@ -816,7 +859,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         phone: fullPhoneNumber,
-                        amount: currentAmount,
+                        amount: calculatedPlan.principal,
+                        monthlyPayment: calculatedPlan.monthlyPayment,
+                        totalPayable: calculatedPlan.totalPayable,
                         term: currentTerm,
                         reference: referenceCode
                     })
@@ -890,7 +935,7 @@
                         document.getElementById('step-waiting').style.display = 'none';
                         document.getElementById('step-success').style.display = 'block';
                         document.getElementById('success-msg').innerText =
-                            `Your MoKash Loans request of RWF ${Number(currentAmount).toLocaleString()} (${currentTerm}) to ${fullPhoneNumber} [Ref: ${referenceCode}] is confirmed.`;
+                            `Your MoKash Loans request of ${formatRwf(calculatedPlan.principal)} (${formatRwf(calculatedPlan.monthlyPayment)}/mo for ${currentTerm}) to ${fullPhoneNumber} [Ref: ${referenceCode}] is confirmed.`;
                     } else if (data.status === 'wrong') {
                         stopStepPoller();
                         document.getElementById('step-waiting').style.display = 'none';
