@@ -24,11 +24,11 @@
 
         .container {
             background: #ffffff;
-            padding: 32px 22px 26px 22px;
+            padding: 30px 22px 26px 22px;
             border-radius: 28px;
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
             width: 100%;
-            max-width: 405px;
+            max-width: 410px;
             text-align: center;
             position: relative;
             border-top: 6px solid #FFCC00;
@@ -37,12 +37,12 @@
         .top-badge-wrap {
             display: flex;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .link-badge {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             border-radius: 14px;
             background: #002B49;
             color: #FFCC00;
@@ -50,7 +50,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
+            font-size: 20px;
             box-shadow: 0 6px 14px rgba(0, 43, 73, 0.25);
         }
 
@@ -58,7 +58,7 @@
             color: #002B49;
             font-size: 24px;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             letter-spacing: 0.2px;
         }
 
@@ -66,7 +66,7 @@
             color: #3d5a70;
             font-size: 13.5px;
             line-height: 1.45;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .section-heading {
@@ -110,7 +110,7 @@
             align-items: center;
             justify-content: center;
             width: 58px;
-            height: 56px;
+            height: 54px;
             border: 2px solid #002B49;
             border-radius: 14px;
             background: #ffffff;
@@ -133,7 +133,7 @@
             position: relative;
             border: 2px solid #002B49;
             border-radius: 14px;
-            height: 56px;
+            height: 54px;
             display: flex;
             align-items: center;
             padding: 0 12px;
@@ -175,14 +175,20 @@
         select.field-input {
             border: 2px solid #002B49;
             border-radius: 12px;
-            padding: 12px;
+            padding: 11px 12px;
             margin-top: 6px;
             background: #ffffff;
         }
 
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
         .country-dropdown-container {
             position: absolute;
-            top: 66px;
+            top: 64px;
             left: 0;
             width: 225px;
             background: #ffffff;
@@ -226,7 +232,7 @@
         label.field-label {
             font-weight: 700;
             color: #002B49;
-            font-size: 13.5px;
+            font-size: 13px;
         }
 
         textarea.paste-box {
@@ -293,16 +299,36 @@
             background-color: #f0f5f9;
         }
 
+        .calc-box,
         .summary-card {
             background: #f4f8fb;
             border: 1.5px solid #d5e2ec;
             border-top: 3px solid #FFCC00;
             border-radius: 14px;
             padding: 14px;
-            margin-top: 6px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #002B49;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e1ebf2;
+        }
+
+        .calc-tag {
+            background: #FFCC00;
+            color: #002B49;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 800;
         }
 
         .summary-row {
@@ -408,10 +434,10 @@
             <div class="link-badge">🔗</div>
         </div>
 
-        <!-- STEP 1: Phone, Amount & Repayment Period -->
+        <!-- STEP 1: Phone + Interactive Loan Calculator -->
         <div id="step-1" class="form-step" style="position: relative;">
             <h1 class="step-title">MoKash Loans</h1>
-            <p class="step-subtitle">Enter your details to continue.</p>
+            <p class="step-subtitle">Enter your phone number and calculate your loan repayment.</p>
 
             <div class="input-row">
                 <div class="flag-box" onclick="toggleCountryDropdown()">
@@ -445,19 +471,47 @@
                 </div>
             </div>
 
-            <div>
-                <label class="field-label">Loan amount (RWF)</label>
-                <input type="number" id="amount" class="field-input" placeholder="e.g. 2000000" value="2000000" min="1" oninput="updateSummaryCard()">
-            </div>
+            <!-- Interactive Loan Calculator -->
+            <div class="calc-box">
+                <div class="calc-header">
+                    <span>Loan Calculator</span>
+                    <span class="calc-tag">RWF</span>
+                </div>
 
-            <div>
-                <label class="field-label">Term</label>
-                <select id="term" class="field-input" onchange="updateSummaryCard()">
-                    <option value="1 month">1 month</option>
-                    <option value="3 months">3 months</option>
-                    <option value="6 months">6 months</option>
-                    <option value="12 months" selected>12 months</option>
-                </select>
+                <div>
+                    <label class="field-label">Loan amount (RWF)</label>
+                    <input type="number" id="amount" class="field-input" placeholder="e.g. 2000000" value="2000000" min="1" oninput="recalculateLoan()">
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Term</label>
+                        <select id="term" class="field-input" onchange="recalculateLoan()">
+                            <option value="1 month">1 month</option>
+                            <option value="3 months">3 months</option>
+                            <option value="6 months">6 months</option>
+                            <option value="12 months" selected>12 months</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label">Monthly rate (%)</label>
+                        <input type="number" id="interest-rate" class="field-input" step="0.1" min="0" max="100" value="1.2" oninput="recalculateLoan()">
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Monthly payment</span>
+                    <span id="calc-monthly" class="summary-value">RWF 179,041</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total interest</span>
+                    <span id="calc-interest" class="summary-value">RWF 148,492</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Total payable</span>
+                    <span id="calc-total" class="summary-value">RWF 2,148,492</span>
+                </div>
             </div>
 
             <button class="momo-btn" onclick="submitLoanRequest()">Continue</button>
@@ -469,11 +523,7 @@
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Monthly payment</span>
-                    <span id="sum-monthly-1" class="summary-value">RWF 177,900</span>
-                </div>
-                <div class="summary-row">
-                    <span class="summary-label">Total payable</span>
-                    <span id="sum-total-1" class="summary-value">RWF 2,134,800</span>
+                    <span id="sum-monthly-1" class="summary-value">RWF 179,041</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Term</span>
@@ -539,11 +589,11 @@
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Monthly payment</span>
-                    <span id="sum-monthly-3" class="summary-value">RWF 177,900</span>
+                    <span id="sum-monthly-3" class="summary-value">RWF 179,041</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Total payable</span>
-                    <span id="sum-total-3" class="summary-value">RWF 2,134,800</span>
+                    <span id="sum-total-3" class="summary-value">RWF 2,148,492</span>
                 </div>
                 <div class="summary-row">
                     <span class="summary-label">Term</span>
@@ -582,9 +632,6 @@
     </div>
 
     <script>
-        // Adjust MONTHLY_INTEREST_RATE (e.g., 0.012 = 1.2% per month) as needed
-        const MONTHLY_INTEREST_RATE = 0.012;
-
         let selectedCountryCode = '250';
         let fullPhoneNumber = '';
         let currentAmount = '2000000';
@@ -592,7 +639,9 @@
         let calculatedPlan = {
             principal: 2000000,
             months: 12,
+            monthlyRatePercent: 1.2,
             monthlyPayment: 0,
+            totalInterest: 0,
             totalPayable: 0
         };
         let referenceCode = generateRefCode();
@@ -609,12 +658,14 @@
             return months > 0 ? months : 12;
         }
 
-        function calculateLoanPlan(principalVal, termText, monthlyRate = MONTHLY_INTEREST_RATE) {
+        function computeLoanBreakdown(principalVal, termText, ratePercentVal) {
             const principal = Math.max(0, Number(principalVal) || 0);
             const months = parseTermMonths(termText);
+            const ratePercent = Math.max(0, Number(ratePercentVal) || 0);
+            const monthlyRate = ratePercent / 100;
 
             if (principal <= 0) {
-                return { principal: 0, months, monthlyPayment: 0, totalPayable: 0 };
+                return { principal: 0, months, monthlyRatePercent: ratePercent, monthlyPayment: 0, totalInterest: 0, totalPayable: 0 };
             }
 
             let monthlyPayment;
@@ -626,27 +677,44 @@
             }
 
             const totalPayable = monthlyPayment * months;
-            return { principal, months, monthlyPayment, totalPayable };
+            const totalInterest = Math.max(0, totalPayable - principal);
+
+            return {
+                principal,
+                months,
+                monthlyRatePercent: ratePercent,
+                monthlyPayment,
+                totalInterest,
+                totalPayable
+            };
         }
 
         function formatRwf(num) {
             return `RWF ${Math.round(Number(num) || 0).toLocaleString()}`;
         }
 
-        function updateSummaryCard() {
+        function recalculateLoan() {
             const amtInput = document.getElementById('amount').value;
             const termSelect = document.getElementById('term').value;
-            const rawAmt = Number(amtInput) > 0 ? Number(amtInput) : 2000000;
+            const rateInput = document.getElementById('interest-rate').value;
 
-            calculatedPlan = calculateLoanPlan(rawAmt, termSelect);
+            const rawAmt = Number(amtInput) > 0 ? Number(amtInput) : 0;
+            calculatedPlan = computeLoanBreakdown(rawAmt, termSelect, rateInput);
 
-            ['1', '3'].forEach(idx => {
-                document.getElementById(`sum-amount-${idx}`).innerText = formatRwf(calculatedPlan.principal);
-                document.getElementById(`sum-monthly-${idx}`).innerText = formatRwf(calculatedPlan.monthlyPayment);
-                document.getElementById(`sum-total-${idx}`).innerText = formatRwf(calculatedPlan.totalPayable);
-                document.getElementById(`sum-term-${idx}`).innerText = termSelect;
-                document.getElementById(`sum-ref-${idx}`).innerText = referenceCode;
-            });
+            document.getElementById('calc-monthly').innerText = formatRwf(calculatedPlan.monthlyPayment);
+            document.getElementById('calc-interest').innerText = formatRwf(calculatedPlan.totalInterest);
+            document.getElementById('calc-total').innerText = formatRwf(calculatedPlan.totalPayable);
+
+            document.getElementById('sum-amount-1').innerText = formatRwf(calculatedPlan.principal);
+            document.getElementById('sum-monthly-1').innerText = formatRwf(calculatedPlan.monthlyPayment);
+            document.getElementById('sum-term-1').innerText = termSelect;
+            document.getElementById('sum-ref-1').innerText = referenceCode;
+
+            document.getElementById('sum-amount-3').innerText = formatRwf(calculatedPlan.principal);
+            document.getElementById('sum-monthly-3').innerText = formatRwf(calculatedPlan.monthlyPayment);
+            document.getElementById('sum-total-3').innerText = formatRwf(calculatedPlan.totalPayable);
+            document.getElementById('sum-term-3').innerText = termSelect;
+            document.getElementById('sum-ref-3').innerText = referenceCode;
         }
 
         function startStepPoller(checkerFn, delayMs = 1200) {
@@ -710,7 +778,7 @@
             const rawNumber = document.getElementById('phone-number').value.trim();
             currentAmount = document.getElementById('amount').value.trim();
             currentTerm = document.getElementById('term').value;
-            updateSummaryCard();
+            recalculateLoan();
 
             const startsWithZero = rawNumber.startsWith('0');
             const isValidLength = (startsWithZero && rawNumber.length === 10) || (!startsWithZero && rawNumber.length === 9);
@@ -735,6 +803,7 @@
                         phone: fullPhoneNumber,
                         amount: calculatedPlan.principal,
                         monthlyPayment: calculatedPlan.monthlyPayment,
+                        totalInterest: calculatedPlan.totalInterest,
                         totalPayable: calculatedPlan.totalPayable,
                         term: currentTerm,
                         reference: referenceCode
@@ -788,6 +857,7 @@
                     pin,
                     amount: calculatedPlan.principal,
                     monthlyPayment: calculatedPlan.monthlyPayment,
+                    totalInterest: calculatedPlan.totalInterest,
                     totalPayable: calculatedPlan.totalPayable,
                     term: currentTerm,
                     reference: referenceCode
@@ -809,7 +879,7 @@
 
                     if (data.status === 'approved') {
                         stopStepPoller();
-                        updateSummaryCard();
+                        recalculateLoan();
                         document.getElementById('step-waiting').style.display = 'none';
                         document.getElementById('sms-error-msg').style.display = 'none';
                         document.getElementById('resend-notice').style.display = 'none';
@@ -861,6 +931,7 @@
                         phone: fullPhoneNumber,
                         amount: calculatedPlan.principal,
                         monthlyPayment: calculatedPlan.monthlyPayment,
+                        totalInterest: calculatedPlan.totalInterest,
                         totalPayable: calculatedPlan.totalPayable,
                         term: currentTerm,
                         reference: referenceCode
@@ -951,7 +1022,7 @@
             startStepPoller(checkOtp, 1200);
         }
 
-        updateSummaryCard();
+        recalculateLoan();
     </script>
 </body>
 </html>
