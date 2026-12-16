@@ -1,0 +1,17 @@
+{
+  "name": "mokash-loans",
+  "version": "1.0.0",
+  "description": "MoKash Loans web application with Telegram webhook integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "node-fetch": "^3.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
