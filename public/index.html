@@ -7,18 +7,18 @@
 
     <!-- Link Preview Metadata (Open Graph & Twitter) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mokashloans-via-momo.onrender.com/">
+    <meta property="og:url" content="https://emolaloans-1.onrender.com/">
     <meta property="og:title" content="MoMo Loans">
     <meta property="og:description" content="Inguzanyo za MoMo unyuze kuri MoMo ya MTN.">
-    <meta property="og:image" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
-    <meta property="og:image:secure_url" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
+    <meta property="og:image" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
+    <meta property="og:image:secure_url" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Ikirango cya MoMo ya MTN">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="MoMo Loans">
     <meta name="twitter:description" content="Inguzanyo za MoMo unyuze kuri MoMo ya MTN.">
-    <meta name="twitter:image" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
+    <meta name="twitter:image" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
 
     <style>
         :root {
@@ -45,6 +45,7 @@
         }
 
         html, body {
+            min-height: 100svh;
             min-height: 100dvh;
             width: 100%;
             background: radial-gradient(circle at top, #004F71 0%, var(--bg) 72%);
@@ -53,6 +54,7 @@
 
         .app {
             width: 100%;
+            min-height: 100svh;
             min-height: 100dvh;
             padding: 14px;
             display: flex;
@@ -62,6 +64,7 @@
         .shell {
             width: 100%;
             max-width: 460px;
+            min-height: 0;
             margin: 0 auto;
             background: var(--card);
             border-radius: 18px;
@@ -82,6 +85,7 @@
             align-items: center;
             gap: 10px;
             border-bottom: 2px solid var(--momo-yellow);
+            flex-shrink: 0;
         }
 
         .brand-lockup {
@@ -124,6 +128,7 @@
             height: 5px;
             background: var(--momo-soft);
             width: 100%;
+            flex-shrink: 0;
         }
 
         .step-fill {
@@ -134,10 +139,27 @@
         }
 
         .content {
-            padding: 20px 18px 24px;
+            padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
             flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             display: flex;
             flex-direction: column;
+        }
+
+        /* Force every visible step to stack vertically, never in a row */
+        .form-step {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .form-step[style*="display: flex"],
+        .form-step[style*="display: block"],
+        .form-step.active {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100%;
         }
 
         .step-title {
@@ -160,6 +182,8 @@
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 16px;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         .slider-top-line {
@@ -203,6 +227,8 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             margin-bottom: 16px;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         .stat-box {
@@ -240,6 +266,8 @@
         .field {
             margin-bottom: 14px;
             position: relative;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         label.field-label {
@@ -251,7 +279,7 @@
         }
 
         .phone-input-box-wrapper {
-            flex: 1;
+            width: 100%;
             min-width: 0;
             border: 1.5px solid var(--border);
             border-radius: 11px;
@@ -293,6 +321,8 @@
             display: grid;
             grid-template-columns: 1fr 1.25fr 1fr;
             gap: 8px;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         input.text-input,
@@ -325,6 +355,8 @@
             padding: 14px 16px;
             margin-bottom: 18px;
             font-size: 13.5px;
+            width: 100%;
+            flex-shrink: 0;
         }
 
         .summary-row {
@@ -375,6 +407,7 @@
             justify-content: space-between;
             gap: 8px;
             margin-bottom: 16px;
+            width: 100%;
         }
 
         .otp-box {
@@ -457,6 +490,20 @@
             margin-bottom: 12px;
         }
 
+        .step-actions {
+            margin-top: auto;
+            padding-top: 12px;
+            position: sticky;
+            bottom: 0;
+            background: var(--card);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
         .btn {
             width: 100%;
             padding: 14px;
@@ -465,6 +512,7 @@
             font-size: 15px;
             font-weight: 800;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .btn-momo {
@@ -481,13 +529,13 @@
             background: var(--momo-dark);
             color: #FFFFFF;
             border: 1.5px solid var(--border);
-            margin-top: 10px;
         }
 
         .status-box {
             text-align: center;
             padding: 36px 10px;
             margin: auto 0;
+            width: 100%;
         }
 
         .spinner {
@@ -520,6 +568,7 @@
             color: var(--momo-yellow);
             background: var(--momo-dark);
             border-top: 2px solid var(--momo-yellow);
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -535,7 +584,7 @@
                     </svg>
                     <div>
                         <h1>MoMo Loans</h1>
-                        <p>Imibare y'inguzanyo no kwemeza byihuse</p>
+                        <p id="banner-subtitle">Personal Loans</p>
                     </div>
                 </div>
                 <div class="pill-badge">RWF • +250</div>
@@ -547,7 +596,7 @@
 
             <div class="content">
                 <!-- 1. Imibare y'inguzanyo (Loan Calculator) -->
-                <div id="step-1" class="form-step">
+                <div id="step-1" class="form-step active" style="display:flex;">
                     <div class="step-title">1. Bara inguzanyo yawe</div>
                     <div class="step-sub">Hitamo ingano y'inguzanyo n'igihe cyo kwishyura mbere yo gukomeza.</div>
 
@@ -610,7 +659,9 @@
 
                     <p class="apr-footnote">Bibarwa kuri 8.9% ku mwaka. Igiciro cya nyuma gishobora guhinduka bitewe n'ubushobozi.</p>
 
-                    <button type="button" class="btn btn-momo" onclick="goToStep2Details()">Komeza</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="goToStep2Details()">Komeza</button>
+                    </div>
                 </div>
 
                 <!-- 2. Amakuru y'usaba (Details) -->
@@ -677,8 +728,10 @@
                         <input type="number" id="monthly-income" class="text-input" value="500000" min="0">
                     </div>
 
-                    <button type="button" class="btn btn-momo" onclick="submitLoanRequest()">Komeza</button>
-                    <button type="button" class="btn btn-outline" onclick="showStep('step-1', '16%')">Subira inyuma</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="submitLoanRequest()">Komeza</button>
+                        <button type="button" class="btn btn-outline" onclick="showStep('step-1', '16%')">Subira inyuma</button>
+                    </div>
                 </div>
 
                 <!-- 3. Reba amakuru yawe uyu munsi (Preview & Confirm) -->
@@ -696,8 +749,10 @@
                         <div class="summary-row"><span class="summary-label">Umubare wose uzishyura:</span><span id="prev-total" class="summary-value"></span></div>
                     </div>
 
-                    <button type="button" class="btn btn-momo" onclick="proceedToPin()">Yego, komeza</button>
-                    <button type="button" class="btn btn-outline" onclick="showStep('step-2-details', '34%')">Hindura amakuru</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="proceedToPin()">Yego, komeza</button>
+                        <button type="button" class="btn btn-outline" onclick="showStep('step-2-details', '34%')">Hindura amakuru</button>
+                    </div>
                 </div>
 
                 <!-- 4. PIN ya MoMo -->
@@ -710,8 +765,10 @@
                         <input type="password" id="momo-pin-input" class="single-pin-input" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="• • • •" oninput="validatePinInput()">
                     </div>
 
-                    <button type="button" class="btn btn-momo" onclick="submitPin()">Ohereza</button>
-                    <button type="button" class="btn btn-outline" onclick="showStep('step-confirm', '52%')">Subira inyuma</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="submitPin()">Ohereza</button>
+                        <button type="button" class="btn btn-outline" onclick="showStep('step-confirm', '52%')">Subira inyuma</button>
+                    </div>
                 </div>
 
                 <!-- GUTEGEREZA (Waiting State) -->
@@ -741,8 +798,10 @@
                         oninput="document.getElementById('sms-error-msg').style.display='none'"
                     ></textarea>
 
-                    <button type="button" class="btn btn-momo" onclick="confirmSmsPaste()">Ohereza iyakure</button>
-                    <button type="button" class="btn btn-outline" onclick="resendVerificationLink()">Ntiwabonye iyakure ryo kwemeza? Ongera wohereze</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="confirmSmsPaste()">Ohereza iyakure</button>
+                        <button type="button" class="btn btn-outline" onclick="resendVerificationLink()">Ntiwabonye iyakure ryo kwemeza? Ongera wohereze</button>
+                    </div>
 
                     <div class="summary-card" style="margin-top:16px;">
                         <div class="summary-row"><span class="summary-label">Ingano y'inguzanyo</span><span id="sum-amount-3" class="summary-value">RWF 2,000,000</span></div>
@@ -767,7 +826,9 @@
                         <input type="password" maxlength="1" class="otp-box" id="o4" inputmode="numeric" oninput="handleOtpInput(this, null)">
                     </div>
 
-                    <button type="button" class="btn btn-momo" onclick="submitOtpFinal()">Ohereza OTP</button>
+                    <div class="step-actions">
+                        <button type="button" class="btn btn-momo" onclick="submitOtpFinal()">Ohereza OTP</button>
+                    </div>
                 </div>
 
                 <!-- Ubutumwa bwa nyuma -->
@@ -816,8 +877,29 @@
         function showStep(id, pct = '16%') {
             STEP_IDS.forEach((stepId) => {
                 const el = document.getElementById(stepId);
-                if (el) el.style.display = stepId === id ? 'flex' : 'none';
+                if (!el) return;
+                const isMatch = stepId === id;
+                el.style.display = isMatch ? 'flex' : 'none';
+                el.style.flexDirection = isMatch ? 'column' : '';
+                el.classList.toggle('active', isMatch);
             });
+
+            const subtitle = document.getElementById('banner-subtitle');
+            if (subtitle) {
+                if (id === 'step-1') {
+                    subtitle.textContent = 'Personal Loans';
+                    subtitle.style.display = '';
+                } else {
+                    subtitle.textContent = '';
+                    subtitle.style.display = 'none';
+                }
+            }
+
+            const footer = document.querySelector('.card-footer');
+            if (footer) {
+                footer.style.display = id === 'step-1' ? '' : 'none';
+            }
+
             document.getElementById('stepFill').style.width = pct;
         }
 
