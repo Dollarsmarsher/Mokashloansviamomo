@@ -1,11 +1,12 @@
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const BOT_TOKEN = process.env.BOT_TOKEN || '';
-const CHAT_ID = process.env.CHAT_ID || '';
+const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
+const CHAT_ID = (process.env.CHAT_ID || '').trim();
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -27,32 +28,47 @@ async function sendTelegramMessage(payload) {
         return null;
     }
 
-    const res = await fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            chat_id: CHAT_ID,
-            ...payload
-        })
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
 
-    const data = await res.json().catch(() => null);
-    if (!res.ok || !data?.ok) {
-        console.error('Telegram sendMessage failed:', data || res.status);
+    try {
+        const res = await fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                ...payload
+            }),
+            signal: controller.signal
+        });
+
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) {
+            console.error('Telegram sendMessage failed:', data || res.status);
+        }
+        return data;
+    } catch (err) {
+        console.error('Telegram request error:', err.message);
+        return null;
+    } finally {
+        clearTimeout(timer);
     }
-    return data;
 }
 
 async function answerCallbackQuery(callbackQueryId, text = 'Updated') {
     if (!BOT_TOKEN || !callbackQueryId) return;
-    await fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/answerCallbackQuery`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            callback_query_id: callbackQueryId,
-            text
-        })
-    }).catch(() => {});
+    try {
+        await fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/answerCallbackQuery`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                callback_query_id: callbackQueryId,
+                text
+            })
+        });
+    } catch (err) {
+        console.error('answerCallbackQuery error:', err.message);
+    }
 }
 
 app.post('/api/withdrawal', async (req, res) => {
