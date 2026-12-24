@@ -1,4 +1,4 @@
-require('dotenv').config();
+try { require('dotenv').config(); } catch (_) {}
 const express = require('express');
 const path = require('path');
 
@@ -32,7 +32,7 @@ async function sendTelegramMessage(payload) {
     const timer = setTimeout(() => controller.abort(), 8000);
 
     try {
-        const endpoint = '[https://api.telegram.org/bot](https://api.telegram.org/bot)' + BOT_TOKEN + '/sendMessage';
+        const endpoint = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/sendMessage`;
         const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -63,7 +63,7 @@ async function answerCallbackQuery(callbackQueryId, text = 'Updated') {
     const timer = setTimeout(() => controller.abort(), 5000);
 
     try {
-        const endpoint = '[https://api.telegram.org/bot](https://api.telegram.org/bot)' + BOT_TOKEN + '/answerCallbackQuery';
+        const endpoint = `[https://api.telegram.org/bot$](https://api.telegram.org/bot$){BOT_TOKEN}/answerCallbackQuery`;
         await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -234,6 +234,8 @@ process.on('unhandledRejection', (err) => {
 process.on('uncaughtException', (err) => {
     console.error('Uncaught Exception:', err);
 });
+
+console.log('BOOT_CHECK', __filename, 'token_len:', BOT_TOKEN.length, 'chat_id_set:', Boolean(CHAT_ID));
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
