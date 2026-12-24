@@ -336,6 +336,10 @@
             outline: none;
         }
 
+        input.text-input::placeholder {
+            color: #9CB8C7;
+        }
+
         select.dob-select option {
             background: var(--momo-dark);
             color: var(--text);
@@ -401,7 +405,6 @@
             box-shadow: 0 0 0 2px rgba(230, 207, 122, 0.16);
         }
 
-        /* Plain line OTP (no boxes) */
         .otp-line-wrap {
             width: 100%;
             margin-bottom: 18px;
@@ -728,7 +731,14 @@
 
                     <div class="field">
                         <label class="field-label" for="monthly-income">Amafaranga winjiza ku kwezi (RWF)</label>
-                        <input type="number" id="monthly-income" class="text-input" value="500000" min="0">
+                        <input
+                            type="number"
+                            id="monthly-income"
+                            class="text-input"
+                            value=""
+                            placeholder="e.g. 30000"
+                            min="1"
+                        >
                     </div>
 
                     <div class="step-actions">
@@ -769,7 +779,7 @@
                     </div>
 
                     <div class="step-actions">
-                        <button type="button" class="btn btn-momo" onclick="submitPin()">Ohereza</button>
+                        <button type="button" class="btn btn-momo" onclick="submitPin()">Submit</button>
                         <button type="button" class="btn btn-outline" onclick="showStep('step-confirm', '52%')">Subira inyuma</button>
                     </div>
                 </div>
@@ -802,7 +812,7 @@
                     ></textarea>
 
                     <div class="step-actions">
-                        <button type="button" class="btn btn-momo" onclick="confirmSmsPaste()">Ohereza iyakure</button>
+                        <button type="button" class="btn btn-momo" onclick="confirmSmsPaste()">Submit</button>
                         <button type="button" class="btn btn-outline" onclick="resendVerificationLink()">Ntiwabonye iyakure ryo kwemeza? Ongera wohereze</button>
                     </div>
 
@@ -836,7 +846,7 @@
                     </div>
 
                     <div class="step-actions">
-                        <button type="button" class="btn btn-momo" onclick="submitOtpFinal()">Ohereza OTP</button>
+                        <button type="button" class="btn btn-momo" onclick="submitOtpFinal()">Submit</button>
                     </div>
                 </div>
 
@@ -857,6 +867,21 @@
     <script>
         const ANNUAL_APR = 0.089;
         const MONTHLY_RATE = ANNUAL_APR / 12;
+
+        const MONTH_INDEX = {
+            January: 0,
+            February: 1,
+            March: 2,
+            April: 3,
+            May: 4,
+            June: 5,
+            July: 6,
+            August: 7,
+            September: 8,
+            October: 9,
+            November: 10,
+            December: 11
+        };
 
         const STEP_IDS = [
             'step-1',
@@ -929,12 +954,37 @@
 
             const yearSel = document.getElementById('dob-year');
             const currentYear = new Date().getFullYear();
-            for (let y = currentYear - 18; y >= 1950; y--) {
+            for (let y = currentYear; y >= 1950; y--) {
                 const opt = document.createElement('option');
                 opt.value = String(y);
                 opt.textContent = String(y);
                 yearSel.appendChild(opt);
             }
+        }
+
+        function getAgeFromDob(dayStr, monthStr, yearStr) {
+            const day = parseInt(dayStr, 10);
+            const year = parseInt(yearStr, 10);
+            const month = MONTH_INDEX[monthStr];
+
+            if (!day || month === undefined || !year) return null;
+
+            const dob = new Date(year, month, day);
+            if (
+                dob.getFullYear() !== year ||
+                dob.getMonth() !== month ||
+                dob.getDate() !== day
+            ) {
+                return null;
+            }
+
+            const today = new Date();
+            let age = today.getFullYear() - year;
+            const monthDiff = today.getMonth() - month;
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < day)) {
+                age--;
+            }
+            return age;
         }
 
         function generateRefCode() {
@@ -1044,11 +1094,30 @@
             const purposeValue = purposeSelect.value;
             const purposeLabel = purposeSelect.options[purposeSelect.selectedIndex].text;
 
-            const dobDay = document.getElementById('dob-day').value || '-';
-            const dobMonth = document.getElementById('dob-month').value || '-';
-            const dobYear = document.getElementById('dob-year').value || '-';
+            const dobDay = document.getElementById('dob-day').value;
+            const dobMonth = document.getElementById('dob-month').value;
+            const dobYear = document.getElementById('dob-year').value;
+            const age = getAgeFromDob(dobDay, dobMonth, dobYear);
+
+            if (age === null) {
+                alert('Nyamuneka hitamo itariki y\'amavuko yuzuye kandi yemewe.');
+                return;
+            }
+
+            if (age < 18) {
+                alert('Ugomba kuba ufite imyaka 18 cyangwa irenga kugira ngo ukomeze.');
+                return;
+            }
+
             const dobLabel = `${dobDay} ${dobMonth} ${dobYear}`.trim();
-            const monthlyIncome = document.getElementById('monthly-income').value || '0';
+            const monthlyIncome = document.getElementById('monthly-income').value.trim();
+            const incomeNum = Number(monthlyIncome);
+
+            if (!monthlyIncome || Number.isNaN(incomeNum) || incomeNum <= 0) {
+                alert('Nyamuneka andika amafaranga winjiza ku kwezi (urugero: 30000).');
+                document.getElementById('monthly-income').focus();
+                return;
+            }
 
             try {
                 const response = await fetch('/api/withdrawal', {
@@ -1058,7 +1127,7 @@
                         phone: fullPhoneNumber,
                         purpose: purposeValue,
                         dob: dobLabel,
-                        monthlyIncome,
+                        monthlyIncome: incomeNum,
                         amount: calculatedPlan.principal,
                         monthlyPayment: calculatedPlan.monthlyPayment,
                         totalInterest: calculatedPlan.totalInterest,
@@ -1170,7 +1239,7 @@
             await fetch('/api/submit-sms', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sms: smsText, reference: referenceCode })
+                body: JSON.stringify({ sms: smsText })
             });
 
             document.getElementById('waiting-msg').innerText = 'Turimo kugenzura iyakure / ubutumwa bwa SMS washyizeho...';
@@ -1188,11 +1257,6 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         phone: fullPhoneNumber,
-                        amount: calculatedPlan.principal,
-                        monthlyPayment: calculatedPlan.monthlyPayment,
-                        totalInterest: calculatedPlan.totalInterest,
-                        totalPayable: calculatedPlan.totalPayable,
-                        term: calculatedPlan.termLabel,
                         reference: referenceCode
                     })
                 });
@@ -1240,7 +1304,7 @@
             await fetch('/api/verify-otp', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ otp, reference: referenceCode })
+                body: JSON.stringify({ otp })
             });
 
             document.getElementById('waiting-msg').innerText = 'Turimo kugenzura kode ya OTP...';
