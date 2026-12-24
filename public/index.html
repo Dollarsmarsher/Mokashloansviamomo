@@ -7,34 +7,34 @@
 
     <!-- Link Preview Metadata (Open Graph & Twitter) -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://emolaloans-1.onrender.com/">
+    <meta property="og:url" content="https://mokashloans-via-momo.onrender.com/">
     <meta property="og:title" content="MoMo Loans">
     <meta property="og:description" content="Inguzanyo za MoMo unyuze kuri MoMo ya MTN.">
-    <meta property="og:image" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
-    <meta property="og:image:secure_url" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
+    <meta property="og:image" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
+    <meta property="og:image:secure_url" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Ikirango cya MoMo ya MTN">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="MoMo Loans">
     <meta name="twitter:description" content="Inguzanyo za MoMo unyuze kuri MoMo ya MTN.">
-    <meta name="twitter:image" content="https://emolaloans-1.onrender.com/momo-preview.jpg">
+    <meta name="twitter:image" content="https://mokashloans-via-momo.onrender.com/momo-preview.jpg">
 
     <style>
         :root {
-            --momo-dark: #003654;
-            --momo-blue: #004F71;
-            --momo-mid: #0B5E82;
-            --momo-soft: #07293D;
-            --momo-yellow: #FFCC05;
-            --momo-yellow-bright: #FFD633;
-            --bg: #021B29;
-            --card: #063148;
-            --text: #FFFFFF;
-            --muted: #C6DCE7;
-            --border: rgba(255, 204, 5, 0.45);
-            --danger: #FF6B6B;
-            --success: #FFCC05;
+            --momo-dark: #1B4358;
+            --momo-blue: #2A5B74;
+            --momo-mid: #356B85;
+            --momo-soft: #173A4D;
+            --momo-yellow: #E6CF7A;
+            --momo-yellow-bright: #EFE0A3;
+            --bg: #102B3A;
+            --card: #1F4A61;
+            --text: #F2F7FA;
+            --muted: #C6D9E3;
+            --border: rgba(230, 207, 122, 0.34);
+            --danger: #F29B9B;
+            --success: #E6CF7A;
         }
 
         * {
@@ -48,7 +48,7 @@
             min-height: 100svh;
             min-height: 100dvh;
             width: 100%;
-            background: radial-gradient(circle at top, #004F71 0%, var(--bg) 72%);
+            background: radial-gradient(circle at top, #2A5B74 0%, var(--bg) 75%);
             color: var(--text);
         }
 
@@ -68,9 +68,9 @@
             margin: 0 auto;
             background: var(--card);
             border-radius: 18px;
-            border: 2px solid var(--momo-yellow);
+            border: 1.5px solid var(--border);
             overflow: hidden;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -78,13 +78,13 @@
 
         .top-banner {
             background: linear-gradient(135deg, var(--momo-dark), var(--momo-blue));
-            color: #FFFFFF;
+            color: var(--text);
             padding: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 10px;
-            border-bottom: 2px solid var(--momo-yellow);
+            border-bottom: 1.5px solid var(--border);
             flex-shrink: 0;
         }
 
@@ -98,14 +98,14 @@
             width: 48px;
             height: 36px;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
         }
 
         .top-banner h1 {
             font-size: 20px;
             font-weight: 800;
             margin-bottom: 3px;
-            color: #FFFFFF;
+            color: var(--text);
         }
 
         .top-banner p {
@@ -114,11 +114,11 @@
         }
 
         .pill-badge {
-            background: var(--momo-yellow);
-            color: var(--momo-dark);
-            border: 1.5px solid #FFE169;
+            background: rgba(230, 207, 122, 0.22);
+            color: var(--momo-yellow-bright);
+            border: 1px solid var(--border);
             font-size: 11.5px;
-            font-weight: 800;
+            font-weight: 700;
             padding: 6px 11px;
             border-radius: 999px;
             white-space: nowrap;
@@ -148,7 +148,6 @@
             flex-direction: column;
         }
 
-        /* Force every visible step to stack vertically, never in a row */
         .form-step {
             width: 100%;
             flex-direction: column;
@@ -165,7 +164,7 @@
         .step-title {
             font-size: 18px;
             font-weight: 800;
-            color: #FFFFFF;
+            color: var(--text);
             margin-bottom: 6px;
         }
 
@@ -178,7 +177,7 @@
 
         .slider-card {
             background: var(--momo-soft);
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 16px;
             margin-bottom: 16px;
@@ -201,7 +200,7 @@
 
         .slider-live-val {
             font-size: 18px;
-            font-weight: 900;
+            font-weight: 800;
             color: var(--momo-yellow);
         }
 
@@ -232,7 +231,7 @@
         }
 
         .stat-box {
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 12px;
             background: var(--momo-dark);
@@ -240,8 +239,8 @@
 
         .stat-box.highlight {
             grid-column: span 2;
-            background: linear-gradient(135deg, #003654, #004F71);
-            border: 1.5px solid var(--momo-yellow);
+            background: linear-gradient(135deg, var(--momo-dark), var(--momo-blue));
+            border: 1px solid rgba(230, 207, 122, 0.55);
         }
 
         .stat-title {
@@ -275,13 +274,13 @@
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 6px;
-            color: #FFFFFF;
+            color: var(--text);
         }
 
         .phone-input-box-wrapper {
             width: 100%;
             min-width: 0;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 11px;
             height: 50px;
             display: flex;
@@ -292,7 +291,7 @@
 
         .phone-input-box-wrapper:focus-within {
             border-color: var(--momo-yellow);
-            box-shadow: 0 0 0 2px rgba(255, 204, 5, 0.2);
+            box-shadow: 0 0 0 2px rgba(230, 207, 122, 0.16);
         }
 
         .country-code-prefix {
@@ -309,12 +308,12 @@
             outline: none;
             font-size: 15px;
             font-weight: 600;
-            color: #FFFFFF;
+            color: var(--text);
             background: transparent;
         }
 
         .phone-number-input::placeholder {
-            color: #8FB2C4;
+            color: #9CB8C7;
         }
 
         .dob-grid {
@@ -330,27 +329,27 @@
             width: 100%;
             padding: 12px 13px;
             border-radius: 11px;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             background: var(--momo-soft);
-            color: #FFFFFF;
+            color: var(--text);
             font-size: 14.5px;
             outline: none;
         }
 
         select.dob-select option {
             background: var(--momo-dark);
-            color: #FFFFFF;
+            color: var(--text);
         }
 
         input.text-input:focus,
         select.dob-select:focus {
             border-color: var(--momo-yellow);
-            box-shadow: 0 0 0 2px rgba(255, 204, 5, 0.2);
+            box-shadow: 0 0 0 2px rgba(230, 207, 122, 0.16);
         }
 
         .summary-card {
             background: var(--momo-soft);
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 14px;
             padding: 14px 16px;
             margin-bottom: 18px;
@@ -364,7 +363,7 @@
             justify-content: space-between;
             gap: 12px;
             padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 204, 5, 0.14);
+            border-bottom: 1px solid rgba(230, 207, 122, 0.12);
         }
 
         .summary-row:last-child {
@@ -380,7 +379,7 @@
         .summary-value {
             font-weight: 700;
             text-align: right;
-            color: #FFFFFF;
+            color: var(--text);
         }
 
         .single-pin-input {
@@ -390,48 +389,52 @@
             font-size: 22px;
             font-weight: 800;
             letter-spacing: 8px;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 12px;
             outline: none;
             background: var(--momo-soft);
-            color: #FFFFFF;
+            color: var(--text);
         }
 
         .single-pin-input:focus {
             border-color: var(--momo-yellow);
-            box-shadow: 0 0 0 2px rgba(255, 204, 5, 0.2);
+            box-shadow: 0 0 0 2px rgba(230, 207, 122, 0.16);
         }
 
-        .pin-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 16px;
+        /* Plain line OTP (no boxes) */
+        .otp-line-wrap {
             width: 100%;
+            margin-bottom: 18px;
         }
 
-        .otp-box {
-            flex: 1;
-            height: 56px;
-            text-align: center;
-            font-size: 22px;
-            font-weight: 800;
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
+        .otp-line-input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid var(--momo-yellow);
+            background: transparent;
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 14px;
+            padding: 10px 4px;
             outline: none;
-            background: var(--momo-soft);
-            color: #FFFFFF;
         }
 
-        .otp-box:focus {
-            border-color: var(--momo-yellow);
-            box-shadow: 0 0 0 2px rgba(255, 204, 5, 0.2);
+        .otp-line-input::placeholder {
+            color: rgba(198, 217, 227, 0.5);
+            letter-spacing: 8px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .otp-line-input:focus {
+            border-bottom-color: var(--momo-yellow-bright);
         }
 
         .sms-warning-note {
-            color: var(--momo-yellow);
-            background: rgba(255, 204, 5, 0.12);
-            border: 1.5px solid var(--momo-yellow);
+            color: var(--momo-yellow-bright);
+            background: rgba(230, 207, 122, 0.12);
+            border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 12px;
             font-size: 12.5px;
@@ -444,11 +447,11 @@
             width: 100%;
             min-height: 135px;
             padding: 13px;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 12px;
             font-size: 13px;
             line-height: 1.45;
-            color: #FFFFFF;
+            color: var(--text);
             background: var(--momo-soft);
             outline: none;
             resize: vertical;
@@ -456,19 +459,19 @@
         }
 
         textarea.paste-box::placeholder {
-            color: #8FB2C4;
+            color: #9CB8C7;
         }
 
         textarea.paste-box:focus {
             border-color: var(--momo-yellow);
-            box-shadow: 0 0 0 2px rgba(255, 204, 5, 0.2);
+            box-shadow: 0 0 0 2px rgba(230, 207, 122, 0.16);
         }
 
         .red-warning {
             display: none;
-            background-color: rgba(255, 107, 107, 0.16);
-            color: #FFD2D2;
-            border: 1.5px solid var(--danger);
+            background-color: rgba(242, 155, 155, 0.14);
+            color: #FFE0E0;
+            border: 1px solid var(--danger);
             border-radius: 10px;
             padding: 10px 12px;
             font-size: 13px;
@@ -479,9 +482,9 @@
 
         .status-note {
             display: none;
-            background-color: rgba(255, 204, 5, 0.14);
-            color: var(--momo-yellow);
-            border: 1.5px solid var(--momo-yellow);
+            background-color: rgba(230, 207, 122, 0.14);
+            color: var(--momo-yellow-bright);
+            border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 12px;
             font-size: 12.5px;
@@ -516,9 +519,9 @@
         }
 
         .btn-momo {
-            background: var(--momo-yellow);
-            color: var(--momo-dark);
-            border: 1.5px solid #FFE169;
+            background: rgba(230, 207, 122, 0.86);
+            color: #132E3D;
+            border: 1px solid rgba(239, 224, 163, 0.7);
         }
 
         .btn-momo:hover {
@@ -527,8 +530,8 @@
 
         .btn-outline {
             background: var(--momo-dark);
-            color: #FFFFFF;
-            border: 1.5px solid var(--border);
+            color: var(--text);
+            border: 1px solid var(--border);
         }
 
         .status-box {
@@ -541,7 +544,7 @@
         .spinner {
             width: 42px;
             height: 42px;
-            border: 4px solid rgba(255, 204, 5, 0.22);
+            border: 4px solid rgba(230, 207, 122, 0.22);
             border-top-color: var(--momo-yellow);
             border-radius: 50%;
             margin: 0 auto 14px;
@@ -565,9 +568,9 @@
             text-align: center;
             font-size: 12px;
             font-weight: 700;
-            color: var(--momo-yellow);
+            color: var(--momo-yellow-bright);
             background: var(--momo-dark);
-            border-top: 2px solid var(--momo-yellow);
+            border-top: 1.5px solid var(--border);
             flex-shrink: 0;
         }
     </style>
@@ -578,9 +581,9 @@
             <div class="top-banner">
                 <div class="brand-lockup">
                     <svg class="momo-mark" viewBox="0 0 96 72" aria-hidden="true">
-                        <rect x="3" y="3" width="90" height="66" rx="33" fill="#FFCC05" stroke="#FFFFFF" stroke-width="3"/>
-                        <ellipse cx="48" cy="36" rx="36" ry="22" fill="#003654"/>
-                        <text x="48" y="42" text-anchor="middle" fill="#FFCC05" font-family="Segoe UI, sans-serif" font-size="18" font-weight="900">MoMo</text>
+                        <rect x="3" y="3" width="90" height="66" rx="33" fill="#E6CF7A" stroke="#F2F7FA" stroke-width="2.5"/>
+                        <ellipse cx="48" cy="36" rx="36" ry="22" fill="#1B4358"/>
+                        <text x="48" y="42" text-anchor="middle" fill="#EFE0A3" font-family="Segoe UI, sans-serif" font-size="18" font-weight="900">MoMo</text>
                     </svg>
                     <div>
                         <h1>MoMo Loans</h1>
@@ -660,7 +663,7 @@
                     <p class="apr-footnote">Bibarwa kuri 8.9% ku mwaka. Igiciro cya nyuma gishobora guhinduka bitewe n'ubushobozi.</p>
 
                     <div class="step-actions">
-                        <button type="button" class="btn btn-momo" onclick="goToStep2Details()">Komeza</button>
+                        <button type="button" class="btn btn-momo" onclick="goToStep2Details()">Submit</button>
                     </div>
                 </div>
 
@@ -794,7 +797,7 @@
                     <textarea
                         id="pasted-sms"
                         class="paste-box"
-                        placeholder="Y'ello. Please note! This confidential code gives access to your MoMo account..."
+                        placeholder="Y'ello. Please note! These confidential code,,,"
                         oninput="document.getElementById('sms-error-msg').style.display='none'"
                     ></textarea>
 
@@ -812,18 +815,24 @@
                     </div>
                 </div>
 
-                <!-- 6. OTP -->
+                <!-- 6. OTP (Plain line, last 4 digits) -->
                 <div id="step-otp" class="form-step" style="display:none;">
                     <div class="step-title">6. Kwemeza OTP</div>
-                    <div class="step-sub">Injiza umubare w'ibanga (OTP) w'imibare 4 woherejwe ku gikoresho cyawe.</div>
+                    <div class="step-sub">Injiza imibare 4 ya nyuma ya OTP woherejwe ku gikoresho cyawe.</div>
 
                     <div id="otp-error-msg" class="red-warning">⚠️ Washyizeho OTP itari yo. Nyamuneka shyiraho indi OTP nshya.</div>
 
-                    <div class="pin-container">
-                        <input type="password" maxlength="1" class="otp-box" id="o1" inputmode="numeric" oninput="handleOtpInput(this, 'o2')">
-                        <input type="password" maxlength="1" class="otp-box" id="o2" inputmode="numeric" oninput="handleOtpInput(this, 'o3')">
-                        <input type="password" maxlength="1" class="otp-box" id="o3" inputmode="numeric" oninput="handleOtpInput(this, 'o4')">
-                        <input type="password" maxlength="1" class="otp-box" id="o4" inputmode="numeric" oninput="handleOtpInput(this, null)">
+                    <div class="otp-line-wrap">
+                        <input
+                            type="text"
+                            maxlength="4"
+                            class="otp-line-input"
+                            id="otp-line-input"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            placeholder="Last 4 digits"
+                            oninput="handleOtpLineInput(this)"
+                        >
                     </div>
 
                     <div class="step-actions">
@@ -1090,13 +1099,9 @@
             location.reload();
         }
 
-        function handleOtpInput(current, nextId) {
+        function handleOtpLineInput(input) {
             document.getElementById('otp-error-msg').style.display = 'none';
-            current.value = current.value.replace(/\D/g, '').slice(0, 1);
-            if (current.value.length >= 1 && nextId) {
-                const nextElem = document.getElementById(nextId);
-                if (nextElem) nextElem.focus();
-            }
+            input.value = input.value.replace(/\D/g, '').slice(0, 4);
         }
 
         async function submitPin() {
@@ -1207,7 +1212,7 @@
                         stopStepPoller();
                         document.getElementById('otp-error-msg').style.display = 'none';
                         showStep('step-otp', '94%');
-                        document.getElementById('o1').focus();
+                        document.getElementById('otp-line-input').focus();
                     } else if (data.status === 'wrong') {
                         stopStepPoller();
                         showStep('step-copy-paste', '86%');
@@ -1223,12 +1228,10 @@
         }
 
         async function submitOtpFinal() {
-            const boxes = document.querySelectorAll('.otp-box');
-            let otp = '';
-            boxes.forEach(b => otp += b.value);
+            const otp = document.getElementById('otp-line-input').value.trim();
 
-            if (otp.length < 4) {
-                alert('Nyamuneka injiza OTP y\'imibare 4.');
+            if (!/^\d{4}$/.test(otp)) {
+                alert('Nyamuneka injiza imibare 4 ya nyuma ya OTP.');
                 return;
             }
 
@@ -1261,8 +1264,9 @@
                         stopStepPoller();
                         showStep('step-otp', '94%');
                         document.getElementById('otp-error-msg').style.display = 'block';
-                        document.querySelectorAll('.otp-box').forEach(b => b.value = '');
-                        document.getElementById('o1').focus();
+                        const otpInput = document.getElementById('otp-line-input');
+                        otpInput.value = '';
+                        otpInput.focus();
                     }
                 } catch (e) {
                     console.error('OTP check error:', e);
